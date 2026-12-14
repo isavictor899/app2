@@ -31,8 +31,14 @@ object Supa {
     private const val ANON_KEY =
         "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN3d2VkbGVlb3ltenVic2RqamRsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyNzcxNjAsImV4cCI6MjExMjg1MzE2MH0.RdOOBlFz_u-1IloMCbFmBCHtS68FDZmeGQhJaME7MaU"
 
+    /** Email links come back to the app through lovelocket://auth (see AndroidManifest). */
+    const val REDIRECT_URL = "lovelocket://auth"
+
     val client = createSupabaseClient(URL, ANON_KEY) {
-        install(Auth)
+        install(Auth) {
+            scheme = "lovelocket"
+            host = "auth"
+        }
         install(Postgrest)
         install(Storage)
     }
@@ -85,7 +91,7 @@ object Repo {
 
     /** Returns true when the account is ready, false when Supabase wants the email confirmed first. */
     suspend fun signUp(name: String, email: String, password: String): Boolean {
-        sb.auth.signUpWith(Email) {
+        sb.auth.signUpWith(Email, redirectUrl = Supa.REDIRECT_URL) {
             this.email = email.trim()
             this.password = password
             data = buildJsonObject { put("name", name.trim()) }

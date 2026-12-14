@@ -60,8 +60,7 @@ fun AuthScreen() {
                 if (creating) {
                     val ready = Repo.signUp(name, email, pass)
                     if (!ready) {
-                        note = "Check your inbox and confirm your email, then sign in here."
-                        tab = 0
+                        note = "Almost there. Open the email we sent and tap the link. It brings you straight back here, signed in."
                     }
                 } else {
                     Repo.signIn(email, pass)

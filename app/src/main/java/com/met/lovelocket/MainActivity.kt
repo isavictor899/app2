@@ -1,5 +1,6 @@
 package com.met.lovelocket
 
+import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -46,6 +47,7 @@ import com.met.lovelocket.ui.LoveTheme
 import com.met.lovelocket.ui.PairScreen
 import com.met.lovelocket.ui.Palette
 import io.github.jan.supabase.auth.auth
+import io.github.jan.supabase.auth.handleDeeplinks
 import io.github.jan.supabase.auth.status.SessionStatus
 
 class MainActivity : ComponentActivity() {
@@ -55,6 +57,7 @@ class MainActivity : ComponentActivity() {
             statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
             navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
         )
+        Supa.client.handleDeeplinks(intent)
         setContent {
             LoveTheme {
                 Box(Modifier.fillMaxSize().background(Palette.Ink).systemBarsPadding()) {
@@ -62,6 +65,12 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        Supa.client.handleDeeplinks(intent)
     }
 
     override fun onResume() {

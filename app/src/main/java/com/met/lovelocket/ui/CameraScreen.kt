@@ -17,10 +17,9 @@ import androidx.camera.core.ImageCapture
 import androidx.camera.core.Preview
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.view.PreviewView
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.scaleIn
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -250,13 +249,15 @@ fun CameraScreen(me: Profile, partner: Profile, onHistory: () -> Unit) {
             if (capturing) {
                 Box(Modifier.fillMaxSize().background(Color.White.copy(alpha = 0.18f)))
             }
-            AnimatedVisibility(
-                visible = sent,
-                enter = fadeIn() + scaleIn(initialScale = 0.9f),
-                exit = fadeOut(),
-            ) {
+            val badge by animateFloatAsState(if (sent) 1f else 0f, tween(260), label = "sent")
+            if (badge > 0f) {
                 Row(
                     Modifier
+                        .graphicsLayer {
+                            alpha = badge
+                            scaleX = 0.9f + 0.1f * badge
+                            scaleY = 0.9f + 0.1f * badge
+                        }
                         .clip(CircleShape)
                         .background(Palette.Honey)
                         .padding(horizontal = 20.dp, vertical = 12.dp),

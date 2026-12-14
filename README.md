@@ -14,7 +14,9 @@ Kotlin, Jetpack Compose, CameraX, Glance (widget), WorkManager, Coil, and supaba
 
 ## Get the APK
 
-Every push to `main` builds the app in **GitHub Actions**. Open the newest run under the **Actions** tab and download the `love-locket-apk` artifact, which is a zip with `app-debug.apk` inside. Send the APK to both phones and install it. You'll need to allow "Install unknown apps".
+**Direct download (always the newest build):** https://github.com/isavictor899/app2/releases/download/apk/love-locket.apk
+
+Every push to `main` rebuilds the app in GitHub Actions and replaces the file at that link. Send the APK to both phones and install it. You'll need to allow "Install unknown apps".
 
 All builds are signed with the same key (`app/love-locket.keystore`), so a newer APK installs over an older one.
 

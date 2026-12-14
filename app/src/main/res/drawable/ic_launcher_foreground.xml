@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A heart-shaped locket on its little ring -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:strokeColor="#F2B24B"
+        android:strokeWidth="2.6"
+        android:fillColor="#00000000"
+        android:pathData="M54,30.5m-4.2,0a4.2,4.2 0,1 1,8.4 0a4.2,4.2 0,1 1,-8.4 0" />
+    <path
+        android:fillColor="#F2B24B"
+        android:pathData="M54,77.5 C40.5,68.5 32.5,60.5 32.5,50.5 C32.5,43.5 37.6,38.5 44,38.5 C48.3,38.5 51.7,40.7 54,44.2 C56.3,40.7 59.7,38.5 64,38.5 C70.4,38.5 75.5,43.5 75.5,50.5 C75.5,60.5 67.5,68.5 54,77.5 Z" />
+    <path
+        android:strokeColor="#141110"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M54,46.5 L54,71" />
+    <path
+        android:fillColor="#FFF6DE"
+        android:fillAlpha="0.55"
+        android:pathData="M40,47 C40.6,44.4 42.6,42.6 45.2,42.4 C43.4,44 42.3,45.8 41.9,48.2 Z" />
+</vector>

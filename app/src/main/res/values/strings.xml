@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Love Locket</string>
+    <string name="widget_name">Love Locket</string>
+    <string name="widget_description">Their latest photo, right on your Home screen</string>
+</resources>

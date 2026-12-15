@@ -168,6 +168,8 @@ fun Throwable.friendly(): String {
             "That email and password don't match."
         raw.contains("already registered", true) || raw.contains("user_already_exists", true) ->
             "That email already has an account. Sign in instead."
+        raw.contains("rate limit", true) || raw.contains("over_email_send_rate_limit", true) ->
+            "Too many sign-up emails were sent in the last hour. Try again in a little while."
         raw.contains("Email not confirmed", true) ->
             "Confirm your email first, then sign in."
         raw.contains("Unable to resolve host", true) || raw.contains("timeout", true) ||

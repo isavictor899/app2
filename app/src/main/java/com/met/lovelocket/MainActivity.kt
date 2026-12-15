@@ -20,6 +20,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.systemBarsPadding
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -60,8 +61,12 @@ class MainActivity : ComponentActivity() {
         Supa.client.handleDeeplinks(intent)
         setContent {
             LoveTheme {
-                Box(Modifier.fillMaxSize().background(Palette.Ink).systemBarsPadding()) {
-                    Root()
+                // Surface sets cream as the default text colour, so text without
+                // its own colour never falls back to black on the dark background.
+                Surface(Modifier.fillMaxSize(), color = Palette.Ink, contentColor = Palette.Cream) {
+                    Box(Modifier.fillMaxSize().systemBarsPadding()) {
+                        Root()
+                    }
                 }
             }
         }

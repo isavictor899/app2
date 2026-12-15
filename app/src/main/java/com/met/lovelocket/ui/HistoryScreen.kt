@@ -21,7 +21,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.rounded.MoreHoriz
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -212,7 +211,7 @@ private fun MomentCard(moment: Moment, who: String, avatarName: String, mine: Bo
                 var open by remember { mutableStateOf(false) }
                 Box {
                     IconButton(onClick = { open = true }, modifier = Modifier.size(36.dp)) {
-                        Icon(Icons.Rounded.MoreHoriz, "Photo options", tint = Palette.Muted)
+                        Icon(Glyphs.More, "Photo options", tint = Palette.Muted)
                     }
                     DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
                         DropdownMenuItem(

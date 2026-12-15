@@ -14,6 +14,8 @@ Kotlin, Jetpack Compose, CameraX, Glance (widget), WorkManager, Coil, and supaba
 
 ## Get the APK
 
+**Download page (easiest to share):** https://isavictor899.github.io/app2/
+
 **Direct download (always the newest build):** https://github.com/isavictor899/app2/releases/download/apk/chirp.apk
 
 Every push to `main` rebuilds the app in GitHub Actions and replaces the file at that link. Send the APK to both phones and install it. You'll need to allow "Install unknown apps".

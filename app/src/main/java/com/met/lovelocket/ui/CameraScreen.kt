@@ -45,12 +45,8 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.rounded.Send
-import androidx.compose.material.icons.rounded.Cameraswitch
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.FavoriteBorder
-import androidx.compose.material.icons.rounded.GridView
-import androidx.compose.material.icons.rounded.PhotoCamera
-import androidx.compose.material.icons.rounded.PhotoLibrary
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -210,7 +206,7 @@ fun CameraScreen(me: Profile, partner: Profile, onHistory: () -> Unit) {
         Row(Modifier.fillMaxWidth().padding(top = 12.dp), verticalAlignment = Alignment.CenterVertically) {
             PartnerChip(me, partner) { scope.launch { Repo.signOut(ctx) } }
             Spacer(Modifier.weight(1f))
-            RoundIcon(Icons.Rounded.GridView, "Your moments", onHistory, size = 44.dp)
+            RoundIcon(Glyphs.Grid, "Your moments", onHistory, size = 44.dp)
         }
 
         Spacer(Modifier.height(22.dp))
@@ -277,11 +273,11 @@ fun CameraScreen(me: Profile, partner: Profile, onHistory: () -> Unit) {
         ) {
             if (shot == null) {
                 RoundIcon(
-                    Icons.Rounded.PhotoLibrary, "Choose from gallery",
+                    Glyphs.Gallery, "Choose from gallery",
                     { gallery.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
                 )
                 Shutter(onClick = ::snap, enabled = hasCam && !capturing)
-                RoundIcon(Icons.Rounded.Cameraswitch, "Flip camera", { front = !front }, enabled = hasCam)
+                RoundIcon(Glyphs.Flip, "Flip camera", { front = !front }, enabled = hasCam)
             } else {
                 RoundIcon(Icons.Rounded.Close, "Discard photo", ::discard, enabled = !sending)
                 SendButton(partner.name, ::send, loading = sending)
@@ -327,7 +323,7 @@ private fun CameraPreview(front: Boolean, capture: ImageCapture, modifier: Modif
 @Composable
 private fun CameraOff(onAllow: () -> Unit) {
     Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(32.dp)) {
-        Icon(Icons.Rounded.PhotoCamera, null, tint = Palette.Muted, modifier = Modifier.size(36.dp))
+        Icon(Glyphs.Camera, null, tint = Palette.Muted, modifier = Modifier.size(36.dp))
         Spacer(Modifier.height(12.dp))
         Text(
             "The camera is off",

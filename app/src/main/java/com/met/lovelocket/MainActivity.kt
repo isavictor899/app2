@@ -128,7 +128,7 @@ private fun SignedIn() {
     val pt = partner
     when {
         m == null && error != null ->
-            CenterMessage("Couldn't reach Love Locket", error ?: "", action = "Try again", onAction = { reload++ })
+            CenterMessage("Couldn't reach Chirp", error ?: "", action = "Try again", onAction = { reload++ })
         m == null -> Splash()
         pt == null -> PairScreen(m, onPaired = { reload++ })
         else -> Together(m, pt)

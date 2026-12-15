@@ -136,7 +136,7 @@ fun PairScreen(me: Profile, onPaired: () -> Unit) {
                 {
                     val send = Intent(Intent.ACTION_SEND)
                         .setType("text/plain")
-                        .putExtra(Intent.EXTRA_TEXT, "Pair with me on Love Locket: ${me.pairCode}")
+                        .putExtra(Intent.EXTRA_TEXT, "Pair with me on Chirp: ${me.pairCode}")
                     ctx.startActivity(Intent.createChooser(send, null))
                 },
                 primary = false,

@@ -1,4 +1,4 @@
-# Love Locket
+# Chirp
 
 A private, two-person photo app for Android. Snap a photo, add a short note, and it lands on your partner's Home screen widget.
 
@@ -14,11 +14,11 @@ Kotlin, Jetpack Compose, CameraX, Glance (widget), WorkManager, Coil, and supaba
 
 ## Get the APK
 
-**Direct download (always the newest build):** https://github.com/isavictor899/app2/releases/download/apk/love-locket.apk
+**Direct download (always the newest build):** https://github.com/isavictor899/app2/releases/download/apk/chirp.apk
 
 Every push to `main` rebuilds the app in GitHub Actions and replaces the file at that link. Send the APK to both phones and install it. You'll need to allow "Install unknown apps".
 
-All builds are signed with the same key (`app/love-locket.keystore`), so a newer APK installs over an older one.
+All builds are signed with the same key (`app/love-locket.keystore`, kept from the app's first name), so a newer APK installs over an older one.
 
 ## Build it yourself
 

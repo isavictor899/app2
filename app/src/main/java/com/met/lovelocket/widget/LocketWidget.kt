@@ -109,7 +109,7 @@ class LocketWidget : GlanceAppWidget() {
                         modifier = GlanceModifier.size(64.dp),
                     )
                     Text(
-                        if (from != null) "Waiting for\n$from's first photo" else "Open Love Locket\nto sign in",
+                        if (from != null) "Waiting for\n$from's first photo" else "Open Chirp\nto sign in",
                         style = TextStyle(color = ColorProvider(Muted), fontSize = 13.sp, textAlign = TextAlign.Center),
                     )
                 }

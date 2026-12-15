@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "LoveLocket"
+rootProject.name = "Chirp"
 include(":app")

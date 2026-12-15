@@ -27,24 +27,27 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug --stacktrace
-          cp app/build/outputs/apk/debug/app-debug.apk love-locket.apk
+          cp app/build/outputs/apk/debug/app-debug.apk chirp.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: love-locket-apk
-          path: love-locket.apk
+          name: chirp-apk
+          path: chirp.apk
           if-no-files-found: error
 
       # Keeps one fixed download link that always serves the newest build:
-      # https://github.com/<owner>/<repo>/releases/download/apk/love-locket.apk
+      # https://github.com/<owner>/<repo>/releases/download/apk/chirp.apk
       - name: Publish to the "apk" release
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view apk >/dev/null 2>&1 || gh release create apk \
-            --title "Love Locket (latest build)" \
-            --notes "Newest build of Love Locket. Download love-locket.apk and install it on both phones." \
+            --title "Chirp (latest build)" \
+            --notes "Newest build of Chirp. Download chirp.apk and install it on both phones." \
             --latest
-          gh release upload apk love-locket.apk --clobber
+          gh release edit apk --title "Chirp (latest build)" \
+            --notes "Newest build of Chirp. Download chirp.apk and install it on both phones."
+          gh release upload apk chirp.apk --clobber
+          gh release delete-asset apk love-locket.apk -y || true
